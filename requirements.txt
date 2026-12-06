@@ -1,0 +1,2 @@
+ursina>=7.0.0
+panda3d-gltf>=1.2.1

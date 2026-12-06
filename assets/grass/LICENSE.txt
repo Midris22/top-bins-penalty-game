@@ -1,0 +1,5 @@
+Grass texture: Grass005, sourced from ambientCG
+https://ambientcg.com/a/Grass005
+
+Licensed under Creative Commons CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
