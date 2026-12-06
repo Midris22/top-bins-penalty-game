@@ -1,10 +1,44 @@
-# TOP BINS
+<div align="center">
 
-TOP BINS is a playable 3D penalty shootout built with Python and the Ursina Engine. Its free-kick presentation takes high-level inspiration from [CrazyGames' Free Kick Classic](https://www.crazygames.com/game/free-kick-classic): it starts with an open goal, then introduces animated 3D player characters as the keeper and defender wall. The camera smoothly follows the ball's position throughout each shot and its return. A detailed stadium panorama fills the background, and the pitch uses repeating grass texture and alternating mowing stripes. Mouse drags aim and set power, with in-flight swipes adding spin; keyboard controls remain available. It also includes a modeled stadium, three game modes, four difficulty settings, and locally saved career statistics.
+# ⚽ TOP BINS
 
-## Install and run (Windows 11)
+### Can you beat the keeper?
 
-Use Python 3.10 or later. Open this folder in VS Code, then run these commands in the integrated terminal:
+A 3D penalty-shootout game made with **Python** and the **Ursina Engine**. Pick your spot, bend the ball, and find the back of the net.
+
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Engine-Ursina](https://img.shields.io/badge/Engine-Ursina-31A6A6)](https://www.ursinaengine.org/)
+[![Platform-Windows](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows&logoColor=white)](https://www.microsoft.com/windows)
+
+</div>
+
+## Screenshots
+
+<p align="center">
+  <img src="assets/screenshots/goal-celebration.png" alt="A goal celebration in TOP BINS" width="49%">
+  <img src="assets/screenshots/goal-replay.png" alt="Goal replay with the keeper diving" width="49%">
+</p>
+<p align="center"><em>Score in the corner and watch the keeper try to catch up.</em></p>
+
+<p align="center">
+  <img src="assets/screenshots/keeper-save.png" alt="The goalkeeper diving to save a shot" width="75%">
+</p>
+<p align="center"><em>Place your shots carefully: the keeper can make the save.</em></p>
+
+## What’s in the game
+
+- **Aim your way:** drag to set direction and power, draw a curved path for the ball to follow, and swipe during flight to add spin.
+- **Follow the action:** the camera tracks the ball during shots and replays.
+- **Take on the defense:** face an open goal first, then an animated goalkeeper and a defensive wall.
+- **Choose your challenge:** play Practice, Challenge, or Time Attack, with four goalkeeper difficulty settings.
+- **Feel the result:** goals bring cheering, fireworks, and a shaking net; misses, saves, wall blocks, and frame hits have distinct feedback.
+- **Build your record:** career goals, misses, saves, games played, and best score are saved locally.
+
+The ball must fully cross the goal line between the posts and beneath the crossbar to score. Goals award 100 points for top corners, 60 for bottom corners, 40 for the sides, and 10 for the center. Consecutive goals earn a 25-point streak bonus after the first.
+
+## Get started
+
+TOP BINS runs on **Windows 11** with **Python 3.10 or later**. Open this folder in VS Code, then run these commands in the integrated PowerShell terminal:
 
 ```powershell
 py -m venv .venv
@@ -13,41 +47,51 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-If PowerShell blocks activation, use the venv interpreter directly:
+If PowerShell blocks virtual-environment activation, call its Python directly:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
 ```
 
-To check that the 3D scene, aiming, scoring zones, and shot setup initialize correctly:
+To check that the scene, aiming, scoring zones, and shot setup initialize correctly:
 
 ```powershell
 python main.py --smoke-test
 ```
 
-## How to play
+## Controls
 
-- Choose **Play**, a game mode, and a goalkeeper difficulty.
-- Drag with the **left mouse button** to aim and set shot power; draw a curve during the drag to make the ball follow that route, then release to shoot. Drag downward to target the pitch ground; drag upward to aim at the net. The HUD writing turns black while the shot is in flight.
-- Swipe the mouse while the ball is in flight to add side-spin.
-- **WASD** or the **arrow keys** move the on-goal aiming marker; hold **Shift** for 3× faster movement. Press **C** to toggle the follow-through arrow; **A/D** steer its curve direction and **W/S** adjust curve strength. Hold **Space** to charge power and release to shoot.
-- Power controls shot speed and height: underpowered shots stay low and roll, while maximum-power shots can sail over the crossbar.
-- Shots curve according to the follow-through arrow and can gain extra side-spin from mid-flight swipes.
-- Press **Esc** or the **Ⅱ** button to pause. Use the pause screen to resume, restart, or return to the menu.
-- The shootout starts with an open goal, brings in the goalkeeper on the second kick, and adds a defensive wall from the fourth kick.
-- **Practice** has unlimited penalties, **Challenge** has up to 10 kicks, and **Time Attack** gives you 60 seconds. Challenge and Time Attack end after three missed or saved shots.
+| Action | Control |
+| --- | --- |
+| Aim and set power | Drag with the **left mouse button**, then release to shoot |
+| Draw a shot path | Make a curved drag; the ball follows the drawn route |
+| Aim at the ground | Drag downward; drag upward to aim at the net |
+| Add spin in flight | Swipe the mouse while the ball is moving |
+| Adjust the aiming marker | **WASD** or **arrow keys**; hold **Shift** for 3× speed |
+| Change curve direction / strength | **A/D** to steer; **W/S** to adjust strength |
+| Toggle the follow-through arrow | **C** |
+| Charge and take a shot | Hold **Space** to charge, then release |
+| Pause | **Esc** or the **Ⅱ** button |
+| Skip a replay | **R** |
 
-The goal awards 100 points for top corners, 60 for bottom corners, 40 for the sides, and 10 for the center. A successful scoring streak adds a 25-point bonus per consecutive goal after the first. The goalkeeper can save shots; better placement and charged power make shots more difficult to stop.
+Power affects shot speed and height: weak shots stay low and roll, while maximum power can send the ball over the crossbar. With an active goalkeeper, the keeper chooses a side and dives; shot placement and power affect whether the attempt beats the save.
 
-Results are based on the whole ball crossing the goal line inside the posts and beneath the crossbar. With the goalkeeper active, the keeper chooses left or right with a 50% chance for each side and dives in that direction for every attempt. Shots aimed into the diving side can be saved; shots directed elsewhere can still score. Goals show an animated celebration with cheering, a shaking net, and lightweight fireworks; misses report whether the shot went wide or over, while keeper and wall blocks, posts, and the crossbar have distinct feedback. Player and frame contacts use swept ball collisions and rebound the ball away from the contact.
+## Game modes
 
-Career goals, misses, saves, games played, and best score are stored in `top_bins_save.json` beside `main.py`.
+- **Practice:** unlimited penalties.
+- **Challenge:** up to 10 kicks.
+- **Time Attack:** score as much as possible in 60 seconds.
 
-## Player models and license
+Challenge and Time Attack end after three missed or saved shots. The goalkeeper joins from the second kick, and the defensive wall appears from the fourth.
 
-The goalkeeper is assembled from optimized Ursina 3D shapes with a green number-1 kit, long socks, cleats, and gloves; it dives toward the predicted shot path and returns to its ready position after the attempt. The defenders use Kenney's **Mini Characters** models, sourced from [kenney.nl/assets/mini-characters](https://kenney.nl/assets/mini-characters). Their shared texture is recolored into red-and-white striped outfield kits with navy accents. The models and kit atlases are included in `assets/players/`; Kenney's CC0 license is included as `assets/players/License.txt`. `panda3d-gltf` loads the rigged defender models and their animations.
+## Assets and credits
 
-The stadium turf uses the **Grass005** short-grass texture from [ambientCG](https://ambientcg.com/a/Grass005), licensed CC0 1.0. The color map and license details are included in `assets/grass/`.
+- **Player models:** Kenney’s [Mini Characters](https://kenney.nl/assets/mini-characters), licensed CC0. The license is included in [`assets/players/`](assets/players/).
+- **Grass texture:** [Grass005](https://ambientcg.com/a/Grass005) from ambientCG, licensed CC0 1.0. Texture and license are in [`assets/grass/`](assets/grass/).
+- **Stadium panorama:** [Stadium 01](https://polyhaven.com/a/stadium_01) from Poly Haven, licensed CC0. Image and license are in [`assets/stadium/`](assets/stadium/).
+- **Inspiration:** the free-kick presentation takes high-level inspiration from [Free Kick Classic](https://www.crazygames.com/game/free-kick-classic).
 
-The stadium panorama uses **Stadium 01** from [Poly Haven](https://polyhaven.com/a/stadium_01), licensed CC0. The resized panorama and license details are included in `assets/stadium/`.
+The defenders use rigged Kenney models loaded with `panda3d-gltf`; their shared texture is recolored for the game. The goalkeeper is assembled from Ursina shapes.
+
+Career data is stored locally in `top_bins_save.json` beside `main.py`.
